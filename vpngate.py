@@ -1189,7 +1189,7 @@ def build_nodes_text(data: dict[str, Any], edge_hosts: list[str], cfg: Config) -
     index = 0
     ordered = sorted(
         data["countries"].items(),
-        key=lambda kv: (-int(kv[1].get("count") or 0), str(kv[1].get("code") or kv[0])),
+        key=lambda kv: ({"KR": 0, "JP": 1, "US": 2, "SG": 3, "HK": 4}.get(str(kv[1].get("code") or kv[0]), 99), -int(kv[1].get("count") or 0)),
     )
     for code, group in ordered:
         name = COUNTRY_ZH.get(code) or group.get("name") or code
@@ -1209,7 +1209,7 @@ def build_nodes_text(data: dict[str, Any], edge_hosts: list[str], cfg: Config) -
             if cfg.max_datacenter_per_country == 0
             else others[: cfg.max_datacenter_per_country]
         )
-        chosen = res_picked  # 识别机场自动去除：只留家宽
+        chosen = res_picked if code in {"KR", "JP", "US", "SG", "HK"} else []  # 优先韩日美新港家宽，机场自动去除
         counters = {"residential": 0, "datacenter": 0, "unknown": 0}
         for node in chosen:
             link = f"sstp://vpn:vpn@{node['host']}:{node['port']}"
