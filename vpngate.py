@@ -1209,7 +1209,7 @@ def build_nodes_text(data: dict[str, Any], edge_hosts: list[str], cfg: Config) -
             if cfg.max_datacenter_per_country == 0
             else others[: cfg.max_datacenter_per_country]
         )
-        chosen = res_picked + other_picked
+        chosen = res_picked  # 识别机场自动去除：只留家宽
         counters = {"residential": 0, "datacenter": 0, "unknown": 0}
         for node in chosen:
             link = f"sstp://vpn:vpn@{node['host']}:{node['port']}"
