@@ -1218,7 +1218,7 @@ def build_nodes_text(data: dict[str, Any], edge_hosts: list[str], cfg: Config) -
             seen_links.add(link)
             kind_key = node.get("residential") if node.get("residential") in counters else "unknown"
             counters[kind_key] += 1
-            kind = {"residential": "住宅", "datacenter": "机房", "unknown": "未知"}[kind_key]
+            kind = {"residential": "家宽·风险低", "datacenter": "机场·风险高", "unknown": "机场·风险中"}[kind_key]
 
             latency = node.get("latency_ms")
             is_fast = latency is not None and latency <= cfg.fast_latency_ms
