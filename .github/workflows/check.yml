@@ -61,12 +61,18 @@ jobs:
       - name: Run pipeline
         env:
           CHECK_WORKER: "https://${{ secrets.DOMAIN }}/check?sstp=vpn:vpn@"
-          CHECK_CONCURRENCY: ${{ github.event.inputs.concurrency || '20' }}
+          CHECK_CONCURRENCY: ${{ github.event.inputs.concurrency || '24' }}
           CHECK_TIMEOUT: ${{ github.event.inputs.timeout || '25' }}
           MAX_CHECK_NODES: ${{ github.event.inputs.max_nodes || '0' }}
-          CHECK_RETRIES: '1'
+          CHECK_RETRIES: '2'
           EDGE_PER_NODE: '3'
-          MIN_SUCCESS_RATIO: '0'
+          MIN_SUCCESS_RATIO: '0.1'
+          CHECK_MIRROR_RETRIES: '2'
+          MAX_RESIDENTIAL_PER_COUNTRY: '100'
+          MAX_DATACENTER: '0'
+          FAST_LATENCY_MS: '1000'
+          PROBE_EDGES: '1'
+          MERGE_MIRROR: '1'
         run: python vpngate.py
 
       - name: Ensure GitHub Pages is enabled
